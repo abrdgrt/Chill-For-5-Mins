@@ -1,0 +1,226 @@
+/**
+ * Focus Break - Content Script Overlay Styles
+ * Blocking overlay with typing challenge
+ */
+
+#focus-break-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif !important;
+  animation: fb-fade-in 0.3s ease !important;
+}
+
+#focus-break-overlay.fb-hiding {
+  animation: fb-fade-out 0.3s ease forwards !important;
+}
+
+@keyframes fb-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fb-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+#focus-break-overlay .fb-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(15, 23, 42, 0.97) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+}
+
+#focus-break-overlay .fb-content {
+  position: relative !important;
+  z-index: 1 !important;
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 24px !important;
+  padding: 40px 48px !important;
+  text-align: center !important;
+  max-width: 620px !important;
+  width: 90% !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+  animation: fb-scale-in 0.3s ease !important;
+}
+
+@keyframes fb-scale-in {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+#focus-break-overlay .fb-emoji {
+  font-size: 56px !important;
+  margin-bottom: 12px !important;
+}
+
+#focus-break-overlay .fb-title {
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  background: linear-gradient(135deg, #f87171, #fbbf24) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  margin: 0 0 8px 0 !important;
+}
+
+#focus-break-overlay .fb-message {
+  font-size: 15px !important;
+  color: #94a3b8 !important;
+  margin: 0 0 20px 0 !important;
+}
+
+#focus-break-overlay .fb-message strong {
+  color: #e2e8f0 !important;
+}
+
+/* Timer container */
+#focus-break-overlay .fb-timer-container {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border-radius: 12px !important;
+  padding: 16px 24px !important;
+  margin-bottom: 24px !important;
+  display: inline-block !important;
+}
+
+#focus-break-overlay .fb-used-time {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+#focus-break-overlay .fb-time-value {
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  font-family: 'SF Mono', 'Consolas', monospace !important;
+  color: #f87171 !important;
+}
+
+#focus-break-overlay .fb-time-label {
+  font-size: 12px !important;
+  color: #64748b !important;
+}
+
+#focus-break-overlay .fb-reset-time {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  margin-top: 12px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+#focus-break-overlay .fb-reset-value {
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  color: #a78bfa !important;
+}
+
+/* Challenge Section */
+#focus-break-overlay .fb-challenge-section {
+  background: rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 16px !important;
+  padding: 20px !important;
+  margin-bottom: 20px !important;
+}
+
+#focus-break-overlay .fb-challenge-intro {
+  font-size: 13px !important;
+  color: #94a3b8 !important;
+  margin: 0 0 16px 0 !important;
+}
+
+#focus-break-overlay .fb-challenge-box {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 10px !important;
+  padding: 16px !important;
+  margin-bottom: 16px !important;
+  text-align: left !important;
+  font-size: 13px !important;
+  color: #e2e8f0 !important;
+  line-height: 1.8 !important;
+  font-family: 'SF Mono', 'Consolas', monospace !important;
+  max-height: 200px !important;
+  overflow-y: auto !important;
+}
+
+#focus-break-overlay .fb-char-count {
+  margin-top: 12px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #64748b !important;
+  font-size: 11px !important;
+}
+
+#focus-break-overlay .fb-challenge-input {
+  width: 100% !important;
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 2px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 10px !important;
+  padding: 14px 16px !important;
+  font-size: 14px !important;
+  font-family: 'SF Mono', 'Consolas', monospace !important;
+  color: #e2e8f0 !important;
+  outline: none !important;
+  transition: border-color 0.2s ease !important;
+}
+
+#focus-break-overlay .fb-challenge-input:focus {
+  border-color: #4ade80 !important;
+}
+
+#focus-break-overlay .fb-challenge-input::placeholder {
+  color: #475569 !important;
+}
+
+#focus-break-overlay .fb-challenge-status {
+  font-size: 13px !important;
+  margin: 12px 0 !important;
+  min-height: 20px !important;
+  transition: color 0.2s ease !important;
+}
+
+#focus-break-overlay .fb-challenge-status.progress {
+  color: #fbbf24 !important;
+}
+
+#focus-break-overlay .fb-challenge-status.success {
+  color: #4ade80 !important;
+  font-weight: 600 !important;
+}
+
+#focus-break-overlay .fb-challenge-status.error {
+  color: #f87171 !important;
+}
+
+#focus-break-overlay .fb-challenge-new {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+  font-size: 12px !important;
+  color: #64748b !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+#focus-break-overlay .fb-challenge-new:hover {
+  border-color: #4ade80 !important;
+  color: #4ade80 !important;
+}
+
+#focus-break-overlay .fb-footer {
+  font-size: 12px !important;
+  color: #475569 !important;
+  margin: 0 !important;
+}

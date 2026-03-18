@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chill for 5 mins - Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">
+                    <span class="logo-icon">⏱️</span>
+                    Chill for 5 mins
+                </h1>
+                <span class="version">v2.0.0</span>
+            </div>
+            <p class="tagline">Take a chill break, then get back to work</p>
+        </header>
+
+        <!-- Settings Section -->
+        <section class="card">
+            <h2 class="card-title">
+                <span class="card-icon">⚙️</span>
+                Timer Settings
+            </h2>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label class="setting-label">Break Duration</label>
+                    <p class="setting-desc">How long each break lasts</p>
+                </div>
+                <div class="radio-group" id="breakDuration">
+                    <label class="radio-option">
+                        <input type="radio" name="breakDuration" value="5" checked>
+                        <span class="radio-btn">5 min</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="breakDuration" value="10">
+                        <span class="radio-btn">10 min</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label class="setting-label">Interval Duration</label>
+                    <p class="setting-desc">Time between available breaks</p>
+                </div>
+                <div class="radio-group" id="intervalDuration">
+                    <label class="radio-option">
+                        <input type="radio" name="intervalDuration" value="60" checked>
+                        <span class="radio-btn">1 hour</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="intervalDuration" value="120">
+                        <span class="radio-btn">2 hours</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label class="setting-label">Block Mode</label>
+                    <p class="setting-desc">Which sites to block</p>
+                </div>
+                <select id="mode" class="select">
+                    <option value="default">Default List + Custom</option>
+                    <option value="custom">Custom Only</option>
+                    <option value="all">Block All Sites</option>
+                </select>
+            </div>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label class="setting-label">Time Mode</label>
+                    <p class="setting-desc">How time is tracked across sites</p>
+                </div>
+                <select id="timeMode" class="select">
+                    <option value="individual">Per Site (each site gets its own time)</option>
+                    <option value="shared">Shared (all sites share one pool)</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Default Sites Section -->
+        <section class="card">
+            <h2 class="card-title">
+                <span class="card-icon">📋</span>
+                Default Sites
+            </h2>
+            <p class="card-desc">Toggle which default sites to block</p>
+
+            <div class="sites-grid" id="defaultSites">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Custom Sites Section -->
+        <section class="card">
+            <h2 class="card-title">
+                <span class="card-icon">✏️</span>
+                Custom Sites
+            </h2>
+            <p class="card-desc">Add your own sites to block</p>
+
+            <div class="add-site-form">
+                <input type="text" id="newSiteInput" class="input" placeholder="example.com">
+                <button id="addSiteBtn" class="btn btn-primary">Add Site</button>
+            </div>
+
+            <div class="sites-list" id="customSites">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <p class="empty-state" id="emptyCustom">No custom sites added yet</p>
+        </section>
+
+        <!-- Advanced Section -->
+        <section class="card">
+            <h2 class="card-title">
+                <span class="card-icon">🔧</span>
+                Advanced
+            </h2>
+
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label class="setting-label">Debug Mode</label>
+                    <p class="setting-desc">Use seconds instead of minutes (for testing)</p>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" id="debugMode">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="actions-row">
+                <button id="exportBtn" class="btn btn-secondary">
+                    <span>📤</span> Export Settings
+                </button>
+                <button id="importBtn" class="btn btn-secondary">
+                    <span>📥</span> Import Settings
+                </button>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+                <button id="resetBtn" class="btn btn-danger">
+                    <span>🔄</span> Reset to Defaults
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ for productivity</p>
+        </footer>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chill for 5 mins</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="title">
+        <span class="icon">⏱️</span>
+        Chill for 5
+      </h1>
+      <button id="settingsBtn" class="icon-btn" title="Open Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+          </path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Current Site Section -->
+    <section class="site-section" id="siteSection">
+      <div class="site-info">
+        <span class="site-name" id="siteName">No tracked site</span>
+        <span class="site-status" id="siteStatus">Not tracking</span>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="time-display">
+        <span class="time-remaining" id="timeRemaining">--:--</span>
+        <span class="time-label">remaining</span>
+      </div>
+
+      <!-- Reset Timer -->
+      <div class="reset-timer" id="resetTimer" style="display: none;">
+        <span class="reset-icon">⏳</span>
+        <span class="reset-value" id="resetValue">--:--</span>
+        <span class="reset-label">until fresh time</span>
+      </div>
+
+      <!-- Unlock Button (shown when time is up) -->
+      <button class="unlock-btn" id="unlockBtn" style="display: none;">
+        🔓 Unlock with Challenge
+      </button>
+    </section>
+
+    <!-- No Site Message -->
+    <section class="no-site-section" id="noSiteSection" style="display: none;">
+      <div class="no-site-icon">🌐</div>
+      <p class="no-site-text">Visit a tracked site to see your time</p>
+    </section>
+
+    <!-- Quick Settings -->
+    <section class="settings-section">
+      <div class="setting-group" title="How many minutes you can spend on each tracked site before it blocks">
+        <label class="setting-label">Time per site</label>
+        <div class="toggle-group" id="breakDurationToggle">
+          <button class="toggle-btn active" data-value="5">5 min</button>
+          <button class="toggle-btn" data-value="10">10 min</button>
+        </div>
+      </div>
+
+      <div class="setting-group" title="After this time, your site timers reset and you get fresh time">
+        <label class="setting-label">Reset every</label>
+        <div class="toggle-group" id="intervalToggle">
+          <button class="toggle-btn active" data-value="60">1 hour</button>
+          <button class="toggle-btn" data-value="120">2 hours</button>
+        </div>
+      </div>
+
+      <div class="setting-group" title="Per site: each site has its own timer. Shared: all sites share one pool">
+        <label class="setting-label">Time mode</label>
+        <div class="toggle-group" id="timeModeToggle">
+          <button class="toggle-btn active" data-value="individual">Per site</button>
+          <button class="toggle-btn" data-value="shared">Shared</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Add -->
+    <div class="quick-add" id="quickAdd" style="display: none;">
+      <button id="addSiteBtn" class="secondary-btn">
+        <span class="btn-icon">➕</span>
+        Add <span id="currentDomain">this site</span> to block list
+      </button>
+    </div>
+
+    <!-- Master Toggle -->
+    <div class="master-toggle">
+      <label class="toggle-switch">
+        <input type="checkbox" id="enabledToggle" checked>
+        <span class="slider"></span>
+      </label>
+      <span class="toggle-label">Extension Enabled</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
